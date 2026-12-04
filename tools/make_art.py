@@ -369,7 +369,6 @@ def make_tiles():
 
 
 if __name__ == "__main__":
-    make_hero()
-    make_monsters()
+    # The hero and monsters are now pixel art: see tools/make_pixel_chars.py
     make_backgrounds()
     make_tiles()

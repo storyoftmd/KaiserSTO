@@ -33,6 +33,7 @@ var flash := 0.0:
 
 
 func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_rebuild()
 
 

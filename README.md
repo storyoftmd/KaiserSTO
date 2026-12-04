@@ -63,10 +63,19 @@ To change keys, edit `scripts/controls.gd`.
 
 | File | What it is |
 | --- | --- |
-| `art/hero_*.png` | Hero animations (idle, walk, jump, attack, climb), 64x80 per frame |
+| `art/hero/*.png` | Pixel-art hero layers (body, outfits, hands, faces, hair styles, weapons), 48x64 per frame, one row per animation |
 | `art/mossblob_walk.png`, `art/stumpling_walk.png` | Monster walk cycles |
 | `art/bg_*.png` | Sky, clouds, hills and forest layers for the scrolling background |
 | `art/tile_*.png` | Grass top, dirt and rope ladder tiles |
 
-To regenerate them after editing colors or shapes: `pip install pillow`, then
-`python tools/make_art.py`.
+To regenerate them after editing colors or shapes: `pip install pillow numpy`, then
+`python tools/make_art.py` (backgrounds and tiles) and
+`python tools/make_pixel_chars.py` (hero layers and monsters).
+
+## Change your hero's look
+
+Open `scenes/main.tscn`, expand **Player**, click **Visual**, and in the
+Inspector pick a **hair style** (spiky, swept, long), any **hair color**, a
+**face**, an **outfit** (adventurer, robe, shadow) and a **weapon**. The hero is
+built from stacked layers, so new hair or outfits are just new PNG sheets in
+`art/hero/`. That's the starting point for a character creator.

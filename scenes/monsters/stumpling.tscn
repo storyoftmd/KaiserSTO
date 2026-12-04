@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://art/stumpling_walk.png" id="2_sheet"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_big"]
-size = Vector2(38, 44)
+size = Vector2(26, 34)
 
 [node name="Stumpling" instance=ExtResource("1_base")]
 monster_name = "Stumpling"
@@ -12,15 +12,15 @@ max_hp = 110
 touch_damage = 14
 exp_reward = 14
 walk_speed = 35.0
-body_size = Vector2(44, 52)
+body_size = Vector2(30, 46)
 
 [node name="Body" parent="."]
-position = Vector2(0, -22)
+position = Vector2(0, -17)
 shape = SubResource("RectangleShape2D_big")
 
 [node name="Visual" parent="."]
 sheet = ExtResource("2_sheet")
 frame_count = 4
-frame_size = Vector2i(64, 64)
-feet_y = 62
+frame_size = Vector2i(44, 48)
+feet_y = 46
 fps = 7.0

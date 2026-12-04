@@ -30,6 +30,8 @@ window/stretch/mode="canvas_items"
 
 [rendering]
 
+2d/snap/snap_2d_transforms_to_pixel=true
+
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 
