@@ -1,0 +1,167 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/platform.gd" id="1_platform"]
+[ext_resource type="Script" path="res://scripts/ladder.gd" id="2_ladder"]
+[ext_resource type="Script" path="res://scripts/monster_spawner.gd" id="3_spawner"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="4_hud"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="5_player"]
+[ext_resource type="PackedScene" path="res://scenes/monsters/mossblob.tscn" id="6_mossblob"]
+[ext_resource type="PackedScene" path="res://scenes/monsters/stumpling.tscn" id="7_stumpling"]
+
+[node name="Main" type="Node2D"]
+
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Sky" type="ColorRect" parent="Background"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.56, 0.78, 0.95, 1)
+
+[node name="Map" type="Node2D" parent="."]
+
+[node name="Ground" type="StaticBody2D" parent="Map"]
+position = Vector2(0, 800)
+script = ExtResource("1_platform")
+size = Vector2(2400, 120)
+one_way = false
+
+[node name="WallLeft" type="StaticBody2D" parent="Map"]
+position = Vector2(-40, -200)
+script = ExtResource("1_platform")
+size = Vector2(40, 1120)
+one_way = false
+color = Color(0.36, 0.3, 0.26, 1)
+grass_color = Color(0.36, 0.3, 0.26, 1)
+
+[node name="WallRight" type="StaticBody2D" parent="Map"]
+position = Vector2(2400, -200)
+script = ExtResource("1_platform")
+size = Vector2(40, 1120)
+one_way = false
+color = Color(0.36, 0.3, 0.26, 1)
+grass_color = Color(0.36, 0.3, 0.26, 1)
+
+[node name="LedgeWest" type="StaticBody2D" parent="Map"]
+position = Vector2(200, 600)
+script = ExtResource("1_platform")
+size = Vector2(500, 24)
+one_way = true
+
+[node name="LedgeHigh" type="StaticBody2D" parent="Map"]
+position = Vector2(300, 300)
+script = ExtResource("1_platform")
+size = Vector2(500, 24)
+one_way = true
+
+[node name="LedgeMiddle" type="StaticBody2D" parent="Map"]
+position = Vector2(900, 450)
+script = ExtResource("1_platform")
+size = Vector2(600, 24)
+one_way = true
+
+[node name="LedgeEast" type="StaticBody2D" parent="Map"]
+position = Vector2(1700, 600)
+script = ExtResource("1_platform")
+size = Vector2(550, 24)
+one_way = true
+
+[node name="StepLow" type="StaticBody2D" parent="Map"]
+position = Vector2(760, 740)
+script = ExtResource("1_platform")
+size = Vector2(120, 24)
+one_way = true
+
+[node name="StepEast" type="StaticBody2D" parent="Map"]
+position = Vector2(1560, 528)
+script = ExtResource("1_platform")
+size = Vector2(100, 24)
+one_way = true
+
+[node name="LadderWest" type="Area2D" parent="Map"]
+position = Vector2(450, 592)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_ladder")
+height = 208.0
+
+[node name="LadderHigh" type="Area2D" parent="Map"]
+position = Vector2(650, 292)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_ladder")
+height = 308.0
+
+[node name="LadderMiddle" type="Area2D" parent="Map"]
+position = Vector2(1400, 442)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_ladder")
+height = 358.0
+
+[node name="LadderEast" type="Area2D" parent="Map"]
+position = Vector2(2000, 592)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_ladder")
+height = 208.0
+
+[node name="Spawners" type="Node2D" parent="."]
+
+[node name="SpawnGround" type="Marker2D" parent="Spawners"]
+position = Vector2(1250, 800)
+script = ExtResource("3_spawner")
+monster_scene = ExtResource("6_mossblob")
+max_monsters = 4
+spawn_width = 1700.0
+
+[node name="SpawnWest" type="Marker2D" parent="Spawners"]
+position = Vector2(450, 600)
+script = ExtResource("3_spawner")
+monster_scene = ExtResource("6_mossblob")
+max_monsters = 2
+spawn_width = 400.0
+
+[node name="SpawnHigh" type="Marker2D" parent="Spawners"]
+position = Vector2(550, 300)
+script = ExtResource("3_spawner")
+monster_scene = ExtResource("7_stumpling")
+max_monsters = 2
+spawn_width = 400.0
+
+[node name="SpawnMiddle" type="Marker2D" parent="Spawners"]
+position = Vector2(1200, 450)
+script = ExtResource("3_spawner")
+monster_scene = ExtResource("7_stumpling")
+max_monsters = 3
+spawn_width = 500.0
+
+[node name="SpawnEast" type="Marker2D" parent="Spawners"]
+position = Vector2(1975, 600)
+script = ExtResource("3_spawner")
+monster_scene = ExtResource("7_stumpling")
+max_monsters = 2
+spawn_width = 450.0
+
+[node name="Player" parent="." instance=ExtResource("5_player")]
+position = Vector2(120, 800)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="HudView" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_hud")
