@@ -10,8 +10,8 @@ signal died(monster: Monster)
 @export var touch_damage := 6
 @export var exp_reward := 5
 @export var walk_speed := 45.0
-@export var body_color := Color(0.4, 0.75, 0.35)
-@export var body_size := Vector2(38, 30)
+## Rough size of the monster, used for the HP bar and edge checks.
+@export var body_size := Vector2(40, 40)
 
 const GRAVITY := 1400.0
 
@@ -25,7 +25,7 @@ var _aggro_time := 0.0
 var _dead := false
 var _bar_time := 0.0
 
-@onready var visual: BlobVisual = $Visual
+@onready var visual: MonsterVisual = $Visual
 @onready var edge_ray: RayCast2D = $EdgeRay
 @onready var name_label: Label = $NameLabel
 
@@ -33,8 +33,6 @@ var _bar_time := 0.0
 func _ready() -> void:
 	hp = max_hp
 	_dir = -1 if randf() < 0.5 else 1
-	visual.color = body_color
-	visual.size = body_size
 	name_label.text = monster_name
 
 
@@ -53,6 +51,7 @@ func _physics_process(delta: float) -> void:
 		_decide(delta)
 	move_and_slide()
 	visual.scale.x = _dir
+	visual.set_moving(not _idle)
 	if _bar_time > 0.0:
 		_bar_time -= delta
 		if _bar_time <= 0.0:

@@ -1,57 +1,73 @@
 @tool
-extends Node2D
+extends AnimatedSprite2D
 class_name PlayerVisual
-## Placeholder drawing for the hero. Swap this for a Sprite2D or
-## AnimatedSprite2D with real art whenever you're ready.
-## The feet are at (0, 0) and it faces right; the player flips it to face left.
+## The hero's animated sprite. Frames come from the strips in art/hero_*.png
+## (64x80 per frame, feet at the bottom). To use your own art, replace those
+## PNGs with strips of the same frame size, or change FRAME_SIZE below.
 
-@export var body_color := Color(0.25, 0.45, 0.85):
-	set(value):
-		body_color = value
-		queue_redraw()
-@export var skin_color := Color(1.0, 0.84, 0.7):
-	set(value):
-		skin_color = value
-		queue_redraw()
-@export var hair_color := Color(0.35, 0.2, 0.12):
-	set(value):
-		hair_color = value
-		queue_redraw()
+const FRAME_SIZE := Vector2i(64, 80)
+const FEET_Y := 78  # pixel row where the feet touch the ground
+const ANIMS := {
+	# name: [sheet, frames, frames per second, loops]
+	"idle": [preload("res://art/hero_idle.png"), 2, 2.5, true],
+	"walk": [preload("res://art/hero_walk.png"), 4, 9.0, true],
+	"jump": [preload("res://art/hero_jump.png"), 1, 1.0, false],
+	"attack": [preload("res://art/hero_attack.png"), 3, 12.0, false],
+	"climb": [preload("res://art/hero_climb.png"), 2, 6.0, true],
+}
 
-var climbing := false:
-	set(value):
-		climbing = value
-		queue_redraw()
-var swing := 0.0:
-	set(value):
-		swing = value
-		queue_redraw()
+var climbing := false
+var _attacking := false
+
+
+func _ready() -> void:
+	sprite_frames = _build_frames()
+	centered = true
+	offset = Vector2(0, FRAME_SIZE.y / 2.0 - FEET_Y)
+	play("idle")
+	if not animation_finished.is_connected(_on_animation_finished):
+		animation_finished.connect(_on_animation_finished)
+
+
+func _build_frames() -> SpriteFrames:
+	var frames := SpriteFrames.new()
+	for anim_name: String in ANIMS:
+		var info: Array = ANIMS[anim_name]
+		var sheet: Texture2D = info[0]
+		frames.add_animation(anim_name)
+		frames.set_animation_speed(anim_name, info[2])
+		frames.set_animation_loop(anim_name, info[3])
+		for i in int(info[1]):
+			var atlas := AtlasTexture.new()
+			atlas.atlas = sheet
+			atlas.region = Rect2(i * FRAME_SIZE.x, 0, FRAME_SIZE.x, FRAME_SIZE.y)
+			frames.add_frame(anim_name, atlas)
+	return frames
+
+
+## Called by the player every physics frame to pick the right animation.
+func update_animation(on_floor: bool, vel: Vector2) -> void:
+	if _attacking:
+		return
+	var anim := "idle"
+	if climbing:
+		anim = "climb"
+	elif not on_floor:
+		anim = "jump"
+	elif absf(vel.x) > 5.0:
+		anim = "walk"
+	if animation != anim:
+		play(anim)
+	speed_scale = 0.0 if climbing and absf(vel.y) < 1.0 else 1.0
 
 
 func play_swing() -> void:
-	swing = 0.01
-	var tween := create_tween()
-	tween.tween_property(self, "swing", 1.0, 0.15)
-	tween.tween_interval(0.08)
-	tween.tween_property(self, "swing", 0.0, 0.0)
+	_attacking = true
+	speed_scale = 1.0
+	play("attack")
+	frame = 0
 
 
-func _draw() -> void:
-	var dark := Color(0.18, 0.18, 0.26)
-	draw_rect(Rect2(-9, -14, 7, 14), dark)
-	draw_rect(Rect2(2, -14, 7, 14), dark)
-	draw_rect(Rect2(-11, -34, 22, 21), body_color)
-	draw_circle(Vector2(0, -42), 10.0, skin_color)
-	draw_rect(Rect2(-11, -53, 22, 7), hair_color)
-	if climbing:
-		# Seen from behind: back of the head is all hair.
-		draw_circle(Vector2(0, -43), 9.0, hair_color)
-		return
-	draw_circle(Vector2(5, -43), 2.0, Color.BLACK)
-	var angle := -2.2
-	if swing > 0.0:
-		angle = lerpf(-2.2, 0.7, swing)
-	var hand := Vector2(8, -24)
-	var dir := Vector2.from_angle(angle)
-	draw_line(hand - dir * 7.0, hand, Color(0.45, 0.28, 0.12), 5.0)
-	draw_line(hand, hand + dir * 30.0, Color(0.86, 0.88, 0.95), 4.0)
+func _on_animation_finished() -> void:
+	if animation == "attack":
+		_attacking = false

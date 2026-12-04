@@ -1,9 +1,10 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/monsters/mossblob.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://art/stumpling_walk.png" id="2_sheet"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_big"]
-size = Vector2(40, 38)
+size = Vector2(38, 44)
 
 [node name="Stumpling" instance=ExtResource("1_base")]
 monster_name = "Stumpling"
@@ -11,9 +12,15 @@ max_hp = 110
 touch_damage = 14
 exp_reward = 14
 walk_speed = 35.0
-body_color = Color(0.62, 0.43, 0.25, 1)
-body_size = Vector2(44, 40)
+body_size = Vector2(44, 52)
 
 [node name="Body" parent="."]
-position = Vector2(0, -19)
+position = Vector2(0, -22)
 shape = SubResource("RectangleShape2D_big")
+
+[node name="Visual" parent="."]
+sheet = ExtResource("2_sheet")
+frame_count = 4
+frame_size = Vector2i(64, 64)
+feet_y = 62
+fps = 7.0

@@ -63,6 +63,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		_walk_and_jump(delta)
 	_update_facing()
+	visual.update_animation(is_on_floor() or _ladder != null, velocity)
 	_check_monster_contact()
 	_handle_combat_input()
 

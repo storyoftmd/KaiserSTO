@@ -7,20 +7,15 @@
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="5_player"]
 [ext_resource type="PackedScene" path="res://scenes/monsters/mossblob.tscn" id="6_mossblob"]
 [ext_resource type="PackedScene" path="res://scenes/monsters/stumpling.tscn" id="7_stumpling"]
+[ext_resource type="Script" path="res://scripts/parallax_background.gd" id="8_parallax"]
 
 [node name="Main" type="Node2D"]
 
 [node name="Background" type="CanvasLayer" parent="."]
-layer = -1
+layer = -10
 
-[node name="Sky" type="ColorRect" parent="Background"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0.56, 0.78, 0.95, 1)
+[node name="Parallax" type="Node2D" parent="Background"]
+script = ExtResource("8_parallax")
 
 [node name="Map" type="Node2D" parent="."]
 
@@ -35,16 +30,16 @@ position = Vector2(-40, -200)
 script = ExtResource("1_platform")
 size = Vector2(40, 1120)
 one_way = false
-color = Color(0.36, 0.3, 0.26, 1)
-grass_color = Color(0.36, 0.3, 0.26, 1)
+grassy = false
+tint = Color(0.75, 0.7, 0.7, 1)
 
 [node name="WallRight" type="StaticBody2D" parent="Map"]
 position = Vector2(2400, -200)
 script = ExtResource("1_platform")
 size = Vector2(40, 1120)
 one_way = false
-color = Color(0.36, 0.3, 0.26, 1)
-grass_color = Color(0.36, 0.3, 0.26, 1)
+grassy = false
+tint = Color(0.75, 0.7, 0.7, 1)
 
 [node name="LedgeWest" type="StaticBody2D" parent="Map"]
 position = Vector2(200, 600)

@@ -1,24 +1,23 @@
 @tool
 extends Area2D
 class_name Ladder
-## A ladder or rope the player can climb with Up/Down.
+## A rope ladder the player can climb with Up/Down.
 ## Put its position (the top) about 8 pixels above the platform it leads to,
 ## and set `height` so the bottom touches the floor below.
+
+const TEXTURE := preload("res://art/tile_ladder.png")
 
 @export var height := 200.0:
 	set(value):
 		height = value
 		_rebuild()
-@export var color := Color(0.55, 0.38, 0.2):
-	set(value):
-		color = value
-		queue_redraw()
 
 
 func _ready() -> void:
 	collision_layer = 8  # layer 4 = ladders
 	collision_mask = 0
 	monitoring = false
+	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	_rebuild()
 
 
@@ -46,9 +45,5 @@ func bottom_y() -> float:
 
 
 func _draw() -> void:
-	draw_line(Vector2(-10, 0), Vector2(-10, height), color, 3.0)
-	draw_line(Vector2(10, 0), Vector2(10, height), color, 3.0)
-	var y := 8.0
-	while y < height:
-		draw_line(Vector2(-10, y), Vector2(10, y), color.lightened(0.15), 3.0)
-		y += 16.0
+	var w := TEXTURE.get_width()
+	draw_texture_rect(TEXTURE, Rect2(-w / 2.0, -4, w, height + 4), true)

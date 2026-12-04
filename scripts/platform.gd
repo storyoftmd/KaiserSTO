@@ -1,9 +1,13 @@
 @tool
 extends StaticBody2D
 class_name Platform
-## A rectangle you can stand on. Drag it around in the editor and change `size`.
+## A grassy block you can stand on. Drag it around in the editor and change `size`.
 ## one_way = true means you can jump up through it from below (like floating ledges).
 ## The top-left corner is the node's position, so the walkable surface is at position.y.
+
+const GRASS := preload("res://art/tile_grass_top.png")
+const DIRT := preload("res://art/tile_dirt.png")
+const GRASS_SURFACE_ROW := 10  # row of tile_grass_top.png that lines up with the surface
 
 @export var size := Vector2(400, 24):
 	set(value):
@@ -13,17 +17,19 @@ class_name Platform
 	set(value):
 		one_way = value
 		_rebuild()
-@export var color := Color(0.45, 0.32, 0.2):
+## Turn off for cliffs and walls that shouldn't have grass on top.
+@export var grassy := true:
 	set(value):
-		color = value
+		grassy = value
 		queue_redraw()
-@export var grass_color := Color(0.36, 0.72, 0.32):
+@export var tint := Color.WHITE:
 	set(value):
-		grass_color = value
+		tint = value
 		queue_redraw()
 
 
 func _ready() -> void:
+	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	_rebuild()
 
 
@@ -47,5 +53,11 @@ func _rebuild() -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, size), color)
-	draw_rect(Rect2(0, 0, size.x, minf(8.0, size.y)), grass_color)
+	var dirt_top := 6.0 if grassy else 0.0
+	draw_texture_rect(DIRT, Rect2(0, dirt_top, size.x, size.y - dirt_top), true, tint)
+	# darker underside so floating ledges read as thick
+	if one_way:
+		draw_rect(Rect2(0, size.y - 4, size.x, 4), Color(0.3, 0.18, 0.1, 0.55))
+	if grassy:
+		var h := GRASS.get_height()
+		draw_texture_rect(GRASS, Rect2(-4, -GRASS_SURFACE_ROW, size.x + 8, h), true, tint)
