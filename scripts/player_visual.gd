@@ -20,6 +20,17 @@ const ANIMS := {
 	"climb": [4, 2, 6.0, true],
 }
 
+## TEMPORARY: show the downloaded mech (art/mech/) instead of the chibi hero.
+## Untick this to switch back to the chibi hero.
+@export var use_mech := true:
+	set(value):
+		use_mech = value
+		_rebuild()
+@export_enum("blue", "red", "yellow") var mech_color := "blue":
+	set(value):
+		mech_color = value
+		_rebuild()
+
 @export_enum("spiky", "swept", "long") var hair_style := "spiky":
 	set(value):
 		hair_style = value
@@ -49,6 +60,16 @@ var climbing := false
 var _attacking := false
 var _layers: Array[AnimatedSprite2D] = []
 var _frames_cache := {}
+var _anim_offsets := {}
+
+# Mech sheets: name -> [file suffix, frame width, frame height, frames, fps, loops, feet row]
+const MECH_ANIMS := {
+	"idle": ["idle", 128, 128, 1, 1.0, true, 95],
+	"walk": ["run", 96, 96, 8, 12.0, true, 80],
+	"jump": ["run", 96, 96, 1, 1.0, false, 80],
+	"attack": ["shoot", 96, 112, 4, 14.0, false, 81],
+	"climb": ["idle", 128, 128, 1, 1.0, true, 95],
+}
 
 
 func _ready() -> void:
@@ -62,6 +83,10 @@ func _rebuild() -> void:
 	for layer in _layers:
 		layer.queue_free()
 	_layers.clear()
+	_anim_offsets.clear()
+	if use_mech:
+		_build_mech()
+		return
 	var parts := [
 		["body", skin_tint],
 		["outfit_" + outfit, Color.WHITE],
@@ -88,6 +113,33 @@ func _rebuild() -> void:
 	_play("idle")
 
 
+func _build_mech() -> void:
+	var frames := SpriteFrames.new()
+	for anim_name: String in MECH_ANIMS:
+		var info: Array = MECH_ANIMS[anim_name]
+		var path := "res://art/mech/%s_mech_%s.png" % [mech_color, info[0]]
+		if not ResourceLoader.exists(path):
+			push_warning("Missing mech sheet: " + path)
+			continue
+		var sheet: Texture2D = load(path)
+		frames.add_animation(anim_name)
+		frames.set_animation_speed(anim_name, info[4])
+		frames.set_animation_loop(anim_name, info[5])
+		for i in int(info[3]):
+			var atlas := AtlasTexture.new()
+			atlas.atlas = sheet
+			atlas.region = Rect2(i * int(info[1]), 0, info[1], info[2])
+			frames.add_frame(anim_name, atlas)
+		_anim_offsets[anim_name] = Vector2(0, float(info[2]) / 2.0 - float(info[6]))
+	var sprite := AnimatedSprite2D.new()
+	sprite.sprite_frames = frames
+	sprite.centered = true
+	add_child(sprite)
+	_layers.append(sprite)
+	sprite.animation_finished.connect(_on_animation_finished)
+	_play("idle")
+
+
 func _frames_for(path: String) -> SpriteFrames:
 	if _frames_cache.has(path):
 		return _frames_cache[path]
@@ -111,6 +163,8 @@ func _play(anim: String) -> void:
 	for layer in _layers:
 		layer.play(anim)
 		layer.frame = 0
+		if _anim_offsets.has(anim):
+			layer.offset = _anim_offsets[anim]
 
 
 func _set_speed(value: float) -> void:
