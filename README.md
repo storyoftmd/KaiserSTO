@@ -63,7 +63,7 @@ To change keys, edit `scripts/controls.gd`.
 
 | File | What it is |
 | --- | --- |
-| `art/hero/*.png` | Pixel-art hero layers (body, outfits, hands, faces, hair styles, weapons), 48x64 per frame, one row per animation |
+| `art/hero/*.png` | Pixel-art hero layers (body, outfits, hands, faces, hair styles, weapons), 64x80 per frame, one row per animation |
 | `art/mossblob_walk.png`, `art/stumpling_walk.png` | Monster walk cycles |
 | `art/bg_*.png` | Sky, clouds, hills and forest layers for the scrolling background |
 | `art/tile_*.png` | Grass top, dirt and rope ladder tiles |

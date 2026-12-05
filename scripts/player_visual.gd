@@ -6,11 +6,11 @@ class_name PlayerVisual
 ## Change the options in the Inspector (select Player > Visual) to try other
 ## looks. This is the base for a character creator later.
 ##
-## Each layer is a sheet in art/hero/ with 48x64 frames: one row per
+## Each layer is a sheet in art/hero/ with 64x80 frames: one row per
 ## animation (idle, walk, jump, attack, climb), up to 4 frames per row.
 
-const FRAME := Vector2i(48, 64)
-const FEET_Y := 62  # pixel row where the feet touch the ground
+const FRAME := Vector2i(64, 80)
+const FEET_Y := 78  # pixel row where the feet touch the ground
 const ANIMS := {
 	# name: [row, frames, frames per second, loops]
 	"idle": [0, 3, 2.5, true],

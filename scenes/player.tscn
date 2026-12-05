@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://scripts/player_visual.gd" id="2_visual"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
-size = Vector2(20, 44)
+size = Vector2(20, 52)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
 size = Vector2(20, 44)
@@ -25,7 +25,7 @@ floor_snap_length = 6.0
 script = ExtResource("1_player")
 
 [node name="Body" type="CollisionShape2D" parent="."]
-position = Vector2(0, -22)
+position = Vector2(0, -26)
 shape = SubResource("RectangleShape2D_body")
 
 [node name="Visual" type="Node2D" parent="."]
