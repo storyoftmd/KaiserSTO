@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/monster.gd" id="1_monster"]
+[ext_resource type="Script" path="res://scripts/monster_visual.gd" id="2_visual"]
+[ext_resource type="Texture2D" path="res://art/mossblob_walk.png" id="3_sheet"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(28, 22)
+
+[node name="Mossblob" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_monster")
+body_size = Vector2(30, 30)
+
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(0, -11)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Visual" type="AnimatedSprite2D" parent="."]
+script = ExtResource("2_visual")
+sheet = ExtResource("3_sheet")
+frame_count = 3
+frame_size = Vector2i(40, 32)
+feet_y = 30
+fps = 6.0
+
+[node name="EdgeRay" type="RayCast2D" parent="."]
+position = Vector2(19, -4)
+target_position = Vector2(0, 30)
+collision_mask = 3
+
+[node name="NameLabel" type="Label" parent="."]
+offset_left = -60.0
+offset_top = 4.0
+offset_right = 60.0
+offset_bottom = 22.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+text = "Mossblob"
+horizontal_alignment = 1
